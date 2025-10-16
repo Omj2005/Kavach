@@ -5,7 +5,7 @@ const footerLinks = [
   { label: "Privacy", href: "#privacy" },
   { label: "Terms", href: "#terms" },
   { label: "Contact", href: "mailto:contact@kavach.ai" },
-  { label: "NGO Login", href: "#ngo" },
+  { label: "NGO Login", href: "/ngo-auth" },
 ];
 
 export function SiteFooter({ className }: { className?: string }) {

@@ -1,19 +1,34 @@
 import { useState } from "react";
 import { Shield, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { LoginForm } from "@/components/auth/LoginForm";
+import { SignupForm } from "@/components/auth/SignupForm";
+import { User } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 
 const navItems = [
-  { label: "Login", href: "#login" },
   { label: "Dashboard", href: "#risk-dashboard" },
   { label: "Complaints", href: "#complaint" },
-  { label: "NGO", href: "#ngo" },
+  { label: "NGO", href: "/ngo-auth" },
   { label: "Kavach AI", href: "#ai-assist" },
   { label: "Insights", href: "#insights" },
   { label: "About", href: "#about" },
 ];
 
-export function Header() {
+export function Header({ user }: { user: User | null }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [showLogin, setShowLogin] = useState(true);
+
+  const handleLogout = () => {
+    auth.signOut();
+  };
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-background/95 backdrop-blur-sm">
@@ -43,14 +58,39 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 pr-4 md:flex">
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="min-w-[140px] border-primary/40 text-xs font-display tracking-[0.2em] whitespace-nowrap"
-          >
-            <a href="#risk-dashboard">Check Risk Level</a>
-          </Button>
+          {user ? (
+            <div className="flex items-center gap-4">
+              <span className="text-sm font-medium">Welcome, {user.displayName || user.email}</span>
+              <Button onClick={handleLogout} variant="outline" size="sm">Logout</Button>
+            </div>
+          ) : (
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="min-w-[140px] border-primary/40 text-xs font-display tracking-[0.2em] whitespace-nowrap"
+                >
+                  User Login
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>{showLogin ? "Login" : "Sign Up"}</DialogTitle>
+                </DialogHeader>
+                {showLogin ? <LoginForm /> : <SignupForm />}
+                <p className="text-center text-sm text-muted-foreground">
+                  {showLogin ? "Don't have an account?" : "Already have an account?"}{" "}
+                  <button
+                    onClick={() => setShowLogin(!showLogin)}
+                    className="underline"
+                  >
+                    {showLogin ? "Sign up" : "Login"}
+                  </button>
+                </p>
+              </DialogContent>
+            </Dialog>
+          )}
           <Button
             asChild
             size="sm"
@@ -64,7 +104,7 @@ export function Header() {
             size="sm"
             className="min-w-[140px] border-0 text-xs font-display tracking-[0.2em] whitespace-nowrap"
           >
-            <a href="#ngo">NGO Dashboard</a>
+            <a href="/ngo-auth">NGO Dashboard</a>
           </Button>
         </div>
 
@@ -96,14 +136,39 @@ export function Header() {
             ))}
           </nav>
           <div className="flex flex-col items-center gap-4 p-4">
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="w-full border-primary/40 text-xs font-display tracking-[0.2em]"
-            >
-              <a href="#risk-dashboard">Check Risk Level</a>
-            </Button>
+            {user ? (
+              <div className="flex flex-col items-center gap-4 w-full">
+                <span className="text-sm font-medium">Welcome, {user.displayName || user.email}</span>
+                <Button onClick={handleLogout} variant="outline" size="sm" className="w-full">Logout</Button>
+              </div>
+            ) : (
+              <Dialog>
+                  <DialogTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full border-primary/40 text-xs font-display tracking-[0.2em]"
+                    >
+                      User Login
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[425px]">
+                    <DialogHeader>
+                      <DialogTitle>{showLogin ? "Login" : "Sign Up"}</DialogTitle>
+                    </DialogHeader>
+                    {showLogin ? <LoginForm /> : <SignupForm />}
+                    <p className="text-center text-sm text-muted-foreground">
+                      {showLogin ? "Don't have an account?" : "Already have an account?"}{" "}
+                      <button
+                        onClick={() => setShowLogin(!showLogin)}
+                        className="underline"
+                      >
+                        {showLogin ? "Sign up" : "Login"}
+                      </button>
+                    </p>
+                  </DialogContent>
+                </Dialog>
+            )}
             <Button
               asChild
               size="sm"
@@ -117,7 +182,7 @@ export function Header() {
               size="sm"
               className="w-full border-0 text-xs font-display tracking-[0.2em]"
             >
-              <a href="#ngo">NGO Dashboard</a>
+              <a href="/ngo-auth">NGO Dashboard</a>
             </Button>
           </div>
         </div>

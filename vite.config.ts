@@ -6,6 +6,7 @@ import { createServer } from "./server";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   root: "client",
+  publicDir: path.resolve(__dirname, "public"),
   server: {
     host: "::",
     port: 8080,

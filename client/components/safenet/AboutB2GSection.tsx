@@ -1,5 +1,5 @@
 import { Building2, Clock4, Layers, ShieldCheck } from "lucide-react";
-
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 import { Reveal } from "./Reveal";
@@ -43,10 +43,7 @@ export function AboutB2GSection() {
             </Reveal>
             <Reveal as="div" className="flex flex-wrap items-center gap-4" delay={120}>
               <Button asChild className="shadow-teal-glow">
-                <a href="#">NGO Login</a>
-              </Button>
-              <Button asChild variant="outline" className="border-primary/40">
-                <a href="#">Register Agency</a>
+                <Link to="/ngo-auth?action=login">NGO Login</Link>
               </Button>
               <span className="text-xs uppercase tracking-[0.3em] text-foreground/45">
                 Role-based access enforced via Firebase Auth.
